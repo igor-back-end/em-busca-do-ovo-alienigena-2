@@ -22,7 +22,7 @@ Um fazendeiro atravessa a caatinga noturna enfrentando invasores alienígenas co
 2. **Localmente na Godot 4:**
    - Clone este repositório:
      ```bash
-     git clone [https://github.com/igor-back-end/em-busca-do-ovo-alienigena-2.git](https://github.com/igor-back-end/em-busca-do-ovo-alienigena-2.git)
+     git clone https://github.com/igor-back-end/em-busca-do-ovo-alienigena-2.git
      ```
    - Abra o projeto na **Godot Engine 4** importando o arquivo `project.godot` e pressione **F5**.
 ## Créditos
