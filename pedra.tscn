@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://i1y4n2pnabr6"]
+
+[ext_resource type="Script" uid="uid://djrbvvlkh2iwq" path="res://pedra.gd" id="1_o3i74"]
+[ext_resource type="Texture2D" uid="uid://bkax35pvcklaw" path="res://img/pedra.png" id="2_3q7da"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pf7i2"]
+radius = 6.0
+
+[node name="Pedra" type="Area2D" unique_id=1351126014]
+script = ExtResource("1_o3i74")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=821978421]
+position = Vector2(6, 6)
+scale = Vector2(0.023999996, 0.024000004)
+texture = ExtResource("2_3q7da")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2080198825]
+position = Vector2(6, 6)
+shape = SubResource("CircleShape2D_pf7i2")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=988261827]

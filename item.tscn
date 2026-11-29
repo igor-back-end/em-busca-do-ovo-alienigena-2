@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c7cflvf140img"]
+
+[ext_resource type="Texture2D" uid="uid://cyg7q4hiwr6cx" path="res://img/itens.png" id="1_tnite"]
+[ext_resource type="Script" uid="uid://b4bh4oy5mvjtf" path="res://item.gd" id="1_ttk8k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_coorw"]
+size = Vector2(57, 46)
+
+[node name="Item" type="Area2D" unique_id=1586952123]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ttk8k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1051007792]
+position = Vector2(406.99997, 621)
+scale = Vector2(0.14166668, 0.11941969)
+texture = ExtResource("1_tnite")
+hframes = 4
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1434898417]
+position = Vector2(409.5, 621)
+shape = SubResource("RectangleShape2D_coorw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

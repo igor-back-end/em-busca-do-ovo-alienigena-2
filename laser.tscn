@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ba5q00ox44tw2"]
+
+[ext_resource type="Script" uid="uid://6pjd6gwmco77" path="res://laser.gd" id="1_fn5yt"]
+[ext_resource type="Texture2D" uid="uid://dv5mawi8jvgwq" path="res://img/tiro-laser.png" id="2_6vqwg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pf7i2"]
+size = Vector2(49.5, 9)
+
+[node name="Laser" type="Area2D" unique_id=11109291]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_fn5yt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=72513422]
+position = Vector2(24.999998, 5)
+scale = Vector2(0.057142857, 0.021428596)
+texture = ExtResource("2_6vqwg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1660791222]
+position = Vector2(25.25, 4.5)
+shape = SubResource("RectangleShape2D_pf7i2")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1000024302]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

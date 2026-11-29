@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://32vqwd2rskfo"]
+
+[ext_resource type="Texture2D" uid="uid://oepd7x3qbn0j" path="res://img/hurt-alien.png" id="1_0b8xr"]
+[ext_resource type="Script" uid="uid://4l7ju326l7x1" path="res://inimigo.gd" id="1_g45jm"]
+[ext_resource type="Texture2D" uid="uid://bvxxjx5frns4m" path="res://img/attack-alien.png" id="2_enrbn"]
+[ext_resource type="Texture2D" uid="uid://ct8solc8j3cen" path="res://img/walk-alien.png" id="2_g45jm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3af6e"]
+atlas = ExtResource("2_enrbn")
+region = Rect2(0, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nglqo"]
+atlas = ExtResource("2_enrbn")
+region = Rect2(543, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2mw5"]
+atlas = ExtResource("2_enrbn")
+region = Rect2(1086, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kus2f"]
+atlas = ExtResource("2_enrbn")
+region = Rect2(1629, 0, 543, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enrbn"]
+atlas = ExtResource("1_0b8xr")
+region = Rect2(0, 0, 442, 435)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0fh3"]
+atlas = ExtResource("1_0b8xr")
+region = Rect2(442, 0, 442, 435)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o83ti"]
+atlas = ExtResource("2_g45jm")
+region = Rect2(0, 0, 384, 466)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cs1f"]
+atlas = ExtResource("2_g45jm")
+region = Rect2(384, 0, 384, 466)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekwcj"]
+atlas = ExtResource("2_g45jm")
+region = Rect2(768, 0, 384, 466)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eewpo"]
+atlas = ExtResource("2_g45jm")
+region = Rect2(1152, 0, 384, 466)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pf7i2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3af6e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nglqo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2mw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kus2f")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enrbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0fh3")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o83ti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cs1f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekwcj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eewpo")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p804t"]
+size = Vector2(53.5, 64.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_coorw"]
+size = Vector2(54, 64.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gt2ii"]
+size = Vector2(54, 64.5)
+
+[node name="Inimigo" type="CharacterBody2D" unique_id=377376205]
+collision_layer = 4
+script = ExtResource("1_g45jm")
+forca_knockback = 500.0
+tempo_knockback = 0.3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=78954677]
+position = Vector2(0.99999905, -4.999999)
+scale = Vector2(0.19278972, 0.16469957)
+sprite_frames = SubResource("SpriteFrames_pf7i2")
+animation = &"attack"
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1803054400]
+position = Vector2(2.25, -6.875)
+shape = SubResource("RectangleShape2D_p804t")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1250616570]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1780758599]
+position = Vector2(2, -6.75)
+shape = SubResource("RectangleShape2D_coorw")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1073283091]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=872673968]
+position = Vector2(2, -6.75)
+shape = SubResource("RectangleShape2D_gt2ii")
+
+[node name="DetectorChao" type="RayCast2D" parent="." unique_id=1977080542]
+position = Vector2(2, 9)
+
+[node name="DetectorJogador" type="RayCast2D" parent="." unique_id=165781864]
+target_position = Vector2(350, 0)
+collision_mask = 3
+
+[node name="PontoTiro" type="Marker2D" parent="." unique_id=1964383273]
+position = Vector2(66, -8)
+
+[node name="TimerTiro" type="Timer" parent="." unique_id=1939636500]
+wait_time = 1.5
+one_shot = true
